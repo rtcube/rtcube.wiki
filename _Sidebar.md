@@ -1,4 +1,4 @@
 * Row Generator:
-   * [[Usage]]
+   * [[Running the Program]]
    * 
    * 

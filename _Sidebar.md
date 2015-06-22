@@ -1,4 +1,4 @@
 * Row Generator:
-   * [Running the Program](Running row-generator)
+   * [Running the Program](row generator running)
    * 
    * 

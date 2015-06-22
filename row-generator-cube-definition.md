@@ -14,3 +14,16 @@ A column-defining row can be of one of the following types:
 * ```fsin [period,amplitude]``` - to generate data according to a sine wave, with the given ```period``` and ```amplitude```. The argument for the sine function (the x-axis) is the row's timestamp.
 
 **Note that the first column of each row will be the timestamp Dimension (aside from the columns defined in a user's definition). The timestamp dimension is generated according to the machine's clock in miliseconds.**
+
+### Example:
+A sample defitinition file:
+```
+#Dimensions
+2
+[0,10]
+#Measures
+1,2,3,1000
+fsin [100000,123]
+```
+A sample row generated from such definition:  
+```992992920 2 7 3 -107```

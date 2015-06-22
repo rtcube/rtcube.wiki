@@ -20,10 +20,10 @@ A sample defitinition file:
 ```
 #Dimensions
 2
-[0,10]
+[2001,2014]
 #Measures
 1,2,3,1000
 fsin [100000,123]
 ```
 A sample row generated from such definition:  
-```992992920 2 7 3 -107```
+```992992920 2 2005 3 -107```

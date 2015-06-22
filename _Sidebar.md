@@ -1,4 +1,4 @@
 * Row Generator:
-   * [Running theasda Program](Running the Program)
+   * [Running the Program](Running row-generator)
    * 
    * 

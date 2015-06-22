@@ -1,3 +1,4 @@
+* Main System [[Components]]
 * Row Generator:
    * [Description](row generator description)
    * [Running the Program](row generator running)

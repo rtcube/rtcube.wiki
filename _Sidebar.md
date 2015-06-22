@@ -5,4 +5,4 @@
    * Configuration:
       * [Addresses](row generator addresses)
       * [Cube Definition](row generator cube definition)
-* CUDACORE
+* [CUDACORE](cudacore)

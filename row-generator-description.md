@@ -11,4 +11,4 @@ This is done by invoking the ```StartGenerating``` function of the ```Generator`
 #### Sending
 Each row is generated as a vector containing ```proto::value``` values (see ```proto/proto.h```). It is then serialized to a string using the ```proto::serialize``` function. Each column will be preceeded with a value indicating its' length in bytes.
 
-The serialized rows' strings are then concatenated to one packet, to fit the socket buffer (set to ```4096```). The packets are then sent over to the _gpunodes_, using the Round-Robin schema.
+The serialized rows' strings are then concatenated to one packet, to fit the socket buffer (set to ```4096```). The packets are then sent over UDP to the _gpunodes_, using the Round-Robin schema.

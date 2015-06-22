@@ -16,3 +16,14 @@ Main API entry point is ```RTCube``` struct. It represents single data cube stor
 
 * ```threads``` - number of threads used in all kernels
 
+For debug purposes both information about cube and its memory can be printed with ```PrintCubeInfo``` and ```PrintCubeMemory``` functions.
+
+To insert any data to cube ```AddPack``` function has to be used with parameters:
+
+* ```cube``` - reference to a cube structure
+
+* ```vecCount``` - number of vectors in currently added pack
+
+* ```d_dims``` - thrust::device_ptr<int> pointing to memory containing dimensions values in dimension after dimension order
+
+* ```d_meas``` - thrust::device_ptr<int> pointing to memory containing measures values in measure after measure oreder

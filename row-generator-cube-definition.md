@@ -12,3 +12,5 @@ A column-defining row can be of one of the following types:
 * ```[min_val,max_val]``` - to generate data ranging from ```min_val``` to ```max_val```  
 * ```val1,val2, ...,valn``` - to generate data from the given set of values
 * ```fsin [period,amplitude]``` - to generate data according to a sine wave, with the given ```period``` and ```amplitude```. The argument for the sine function (the x-axis) is the row's timestamp.
+
+**Note that the first column of each row will be the timestamp Dimension (aside from the columns defined in a user's definition). The timestamp dimension is generated according to the machine's clock in miliseconds.**

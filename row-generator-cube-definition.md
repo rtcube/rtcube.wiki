@@ -2,11 +2,11 @@
 
 A file containing the definition of data to generate should have the following structure:
 
-A row starting with ```#``` indicating the beginning of Dimensions' definitions,  
-followed by rows containing the definitions of Dimensions' columns.
+* a row starting with ```#``` indicating the beginning of Dimensions' definitions,  
+   * followed by rows containing the definitions of Dimensions' columns.
 
-Then another row starting with ```#``` indicating the beginning of Measures' definitions,
-followed by rows containing the definitions of Measures' columns.
+* then another row starting with ```#``` indicating the beginning of Measures' definitions,
+   * followed by rows containing the definitions of Measures' columns.
 
 A column-defining row can be of one of the following types:
 * ```[min_val,max_val]``` - to generate data ranging from ```min_val``` to ```max_val```  

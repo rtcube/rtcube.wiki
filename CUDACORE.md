@@ -94,3 +94,7 @@ To ask query to a local cube ```ProcessQuery``` function has to be used. Single 
 
 	PrintQuerry(q);
 `
+
+Result of ```RTQuery``` is ```QueryResult``` struct. It contains rows of data for every possible combination of selected dimensions. It can be printed with ```PrintQueryResult``` function. 
+
+All described objects have to be destroyed with proper ```Free*``` functions.

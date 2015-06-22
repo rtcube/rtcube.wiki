@@ -31,45 +31,44 @@ To insert any data to cube ```AddPack``` function has to be used with parameters
 To ask query to a local cube ```ProcessQuery``` function has to be used. Single parameter is struct ```RTQuery```. Example below shows how to build ```RTQuery``` struct. In complete system, ```RTQuery``` struct is builded from IR structs automatically.
 
 `
-//Inicjalizacja struktury Query
-	//Parametry:
-	//dimensionsCount - liczba wszystkich wymiarów w wektorze
-	//measuresCount - liczba wszystkich miar w wektorze
-	//operationsCount - liczba operacji jakie chcemy wykonać na miarach w query (np. select d0 d3 sum(m0) sum(m1) max(m1) from ...
-	//to są 3 operacje na miarach m0 i m1
+//Query struct init
+	//Parameters:
+	//dimensionsCount - number of dimensions in vectors
+	//measuresCount - number of measures in vectors
+	//operationsCount - number of operations to perform (ex. SUM(m0))
 	Querry q = InitQuerry(dimensionsCount, measuresCount, operationsCount);
 
-	//Inicjalizujemy takie Query:
+	//Sample Query is:
 	//SELECT d0 d3 SUM(m0) CNT(m2) SUM(m2) FROM CUBE
 	//WHERE d0 IN <0 19>
 	//AND d1 IN{ 0 1 3 }
 	//AND d2 IN{ 0 2 4 }
 
-	//Oznaczamy 1 te wymiary wektora, które chcemy selectować (czyli z przykładu d0 i d3)
+	//Mark with 1 vector dimensions to select (from example: d0 i d3)
 	q.d_SelectDims[0] = 1;
 	q.d_SelectDims[3] = 1;
 
-	//Tutaj pokazujemy jakie mają być limity w where
-	q.d_WhereDimMode[0] = RTCUBE_WHERE_RANGE;	//d0 będzie brane z zakresu
-	q.d_WhereDimMode[1] = RTCUBE_WHERE_SET;		//d1 będzie brane ze zbioru
-	q.d_WhereDimMode[2] = RTCUBE_WHERE_SET;		//d2 będzie brane ze zbioru
-	q.d_WhereDimMode[3] = RTCUBE_WHERE_MAXRANGE;	//d3 jest selectowane więc jeśli nie ma dla niego nic w where,
-	//to trzeba ustawić _MAXRANGE
+	//Prepare where clauses limits
+	q.d_WhereDimMode[0] = RTCUBE_WHERE_RANGE;	//d0 from range
+	q.d_WhereDimMode[1] = RTCUBE_WHERE_SET;		//d1 from set
+	q.d_WhereDimMode[2] = RTCUBE_WHERE_SET;		//d2 from set
+	q.d_WhereDimMode[3] = RTCUBE_WHERE_MAXRANGE;	//d3 is selected so, if there is no other where limit,
+                                                        //MAXRANGE value has to be setted here
 
-	//Tutaj dla każdego z wymiarów, dla którego mamy jakieś ograniczenie wpisujemy ile jest możliwych wartości
-	q.d_WhereDimValuesCounts[0] = 20;	//ile wartości w zakresie
-	q.d_WhereDimValuesCounts[1] = 3;	//ile wartości w ziorze
-	q.d_WhereDimValuesCounts[2] = 3;	//ile wartości w zbiorze
-	q.d_WhereDimValuesCounts[3] = dimRanges[3];	//ile wszystkich wartości dla wymiaru
+	//Number of possible values for dimensions
+	q.d_WhereDimValuesCounts[0] = 20;	//number of values in range
+	q.d_WhereDimValuesCounts[1] = 3;	//number of values in set
+	q.d_WhereDimValuesCounts[2] = 3;	//number of values in set
+	q.d_WhereDimValuesCounts[3] = dimRanges[3];	//number of all values for dimension
 
-	//Tutaj wpisujemy początki i końce zakresów
+	//Set starts and ends of ranges
 	q.d_WhereStartRange[0] = 0;
 	q.d_WhereStartRange[3] = 0;
 
 	q.d_WhereEndRange[0] = 19;
 	q.d_WhereEndRange[3] = dimRanges[3];
 
-	//Tutaj kolejno wpisujemy wszystkie zbiory wartości z where
+	//Here we specifie all values of sets
 	q.d_WhereDimVals = thrust::device_malloc<int>(6);
 	q.d_WhereDimVals[0] = 0;
 	q.d_WhereDimVals[1] = 1;
@@ -78,12 +77,12 @@ To ask query to a local cube ```ProcessQuery``` function has to be used. Single 
 	q.d_WhereDimVals[4] = 2;
 	q.d_WhereDimVals[5] = 4;
 
-	//I teraz tutaj wpisujemy dla tych wymiarów, które mają wartości ze zbiorów, na którym indeksie w tablicy wyżej
-	//zaczyna się zbiór dla danego wymiaru
+	//And here we specifie where are values in array above for each dimension taken from set
 	q.d_WhereDimValsStart[1] = 0;
 	q.d_WhereDimValsStart[2] = 3;
 
-	//Tutaj wpisujemy dla jakich miar chcemy wykonywać operacje
+	//Operations on measures are described here. First array tells on which measure operation is undertaken
+        //Second array tells which operation
 	q.OperationsMeasures[0] = 0;
 	q.OperationsMeasures[1] = 2;
 	q.OperationsMeasures[2] = 2;

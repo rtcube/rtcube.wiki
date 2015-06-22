@@ -1,4 +1,5 @@
 * Row Generator:
+   * [About](row generator about)
    * [Running the Program](row generator running)
    * [Usage](row generator usage)
    * Configuration:

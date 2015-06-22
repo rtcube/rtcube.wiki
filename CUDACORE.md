@@ -9,3 +9,10 @@ Main API entry point is ```RTCube``` struct. It represents single data cube stor
 * ```dimensionsCount``` - number of cube dimensions
 
 * ```dimensionsSizes``` - array of dimensions sizes
+
+* ```measuresCount``` - number od measures
+
+* ```blocks``` - number of blocks used in all kernels
+
+* ```threads``` - number of threads used in all kernels
+

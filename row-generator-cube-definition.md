@@ -1,0 +1,14 @@
+### Cube Data Definition
+
+A file containing the definition of data to generate should have the following structure:
+
+A row starting with ```#``` indicating the beginning of Dimensions' definitions,  
+followed by rows containing the definitions of Dimensions' columns.
+
+Then another row starting with ```#``` indicating the beginning of Measures' definitions,
+followed by rows containing the definitions of Measures' columns.
+
+A column-defining row can be of one of the following types:
+* ```[min_val,max_val]``` - to generate data ranging from ```min_val``` to ```max_val```  
+* ```val1,val2, ...,valn``` - to generate data from the given set of values
+* ```fsin [period,amplitude]``` - to generate data according to a sine wave, with the given ```period``` and ```amplitude```. The argument for the sine function (the x-axis) is the row's timestamp.

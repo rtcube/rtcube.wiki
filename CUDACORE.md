@@ -27,3 +27,5 @@ To insert any data to cube ```AddPack``` function has to be used with parameters
 * ```d_dims``` - thrust::device_ptr<int> pointing to memory containing dimensions values in dimension after dimension order
 
 * ```d_meas``` - thrust::device_ptr<int> pointing to memory containing measures values in measure after measure oreder
+
+To ask query to a local cube ```ProcessQuery``` function has to be used. Single parameter is struct ```Query```.

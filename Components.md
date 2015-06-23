@@ -1,3 +1,5 @@
+[[system-graph.png]]
+
 ## cubesql - CubeSQL structures and parser
 
 ### tokenizer.h

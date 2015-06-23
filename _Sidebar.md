@@ -1,4 +1,4 @@
-* Main System [[Components]
+* Main System [[Components]]
 * [[Node]]
 * Cores:
   * [[Implementing a Core]]

@@ -117,7 +117,7 @@ They:
 
 Their files shall never be used directly by other components.
 
-## gpunode - Database node (executable)
+## gpunode - Database [[Node]] (executable)
 This is THE rtcube executable. It loads a selected core, and listens on a UDP port - for data to insert - and on a TCP port - for CubeSQL queries. It parses all received data/queries, passes it thru toIR() functions, and feeds into the Core. In case of queries - after it's done, it sends its result.
 
 ## librtquery

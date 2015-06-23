@@ -1,4 +1,8 @@
-* Main System [[Components]]
+* Main System [[Components]
+* [[Node]]
+* Cores:
+  * [[Implementing a Core]]
+  * [[CUDACORE]] - internal documentation
 * Row Generator:
    * [Description](row generator description)
    * [Running the Program](row generator running)
@@ -6,6 +10,3 @@
    * Configuration:
       * [Addresses](row generator addresses)
       * [Cube Definition](row generator cube definition)
-* Cores:
-  * [[Implementing a Core]]
-  * [[CUDACORE]] - internal documentation
